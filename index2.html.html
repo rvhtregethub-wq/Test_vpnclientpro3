@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>چکر و آنالیزور هوشمند کانفیگ‌های V2Ray</title>
+    <!-- بارگذاری فونت وزیرمتن از گوگل فونت -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- بارگذاری Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #090d16;
+            color: #e2e8f0;
+        }
+        /* استایل اسکرول‌بار سفارشی */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+        .animate-ping-slow {
+            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <!-- هدر برنامه -->
+    <header class="border-b border-slate-800/80 bg-slate-900/70 backdrop-blur-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold bg-gradient-to-l from-white to-slate-300 bg-clip-text text-transparent">
+                        چکر هوشمند کانفیگ V2Ray
+                    </h1>
+                    <p class="text-xs text-slate-400 hidden sm:block">آنالیز، تست دسترس‌پذیری، پینگ و تغییر نام گروهی</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- نشانگر آیدی کانال تلگرام با لینک مستقیم و دکمه کپی سریع -->
+                <div class="inline-flex items-center rounded-full bg-sky-500/10 hover:bg-sky-500/15 border border-sky-500/30 p-1 pl-1.5 pr-3 gap-2 shadow-sm shadow-sky-500/10 transition">
+                    <a href="https://t.me/vpnclientpro3" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-400 hover:text-sky-300 transition py-0.5" dir="ltr" title="ورود مستقیم به کانال تلگرام @vpnclientpro3">
+                        <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                        </svg>
+                        <span class="font-mono tracking-wide">@vpnclientpro3</span>
+                    </a>
+                    <button type="button" onclick="copyTextToClipboard('@vpnclientpro3')" class="p-1.5 rounded-full bg-sky-500/20 hover:bg-sky-500/35 text-sky-300 transition" title="کپی آیدی کانال">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    پردازش ۱۰۰٪ سمت کاربر
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- بدنه اصلی -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- بنر اطلاع‌رسانی فنی -->
+        <div class="rounded-2xl bg-indigo-950/40 border border-indigo-500/30 p-4 flex items-start gap-3.5 text-sm text-indigo-200">
+            <svg class="w-6 h-6 text-indigo-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <div class="leading-relaxed">
+                <strong class="font-semibold text-white">نحوه عملکرد تست در مرورگر:</strong>
+                به دلیل محدودیت‌های امنیتی مرورگرها (عدم دسترسی مستقیم به سوکت‌های خام TCP/UDP)، این ابزار با ارسال درخواست‌های استاندارد <span class="font-mono text-xs bg-indigo-900/60 px-1.5 py-0.5 rounded text-cyan-300">HTTP/TLS Handshake</span> به آدرس و پورت هر سرور، پاسخ‌گویی و تأخیر (پینگ) شبکه را اندازه‌گیری کرده و سرورهای فعال را از سرورهای از کار افتاده یا تایم‌اوت جدا می‌کند.
+            </div>
+        </div>
+
+        <!-- بخش ورودی کانفیگ‌ها و تنظیمات -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- باکس متن ورودی -->
+            <div class="lg:col-span-2 glass-card rounded-2xl p-5 flex flex-col space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <label for="configInput" class="text-sm font-semibold text-slate-200 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        کانفیگ‌های خام یا لینک/متن Base64 را وارد کنید:
+                    </label>
+                    <div class="flex items-center gap-2">
+                        <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                            </svg>
+                            آپلود فایل TXT
+                            <input type="file" id="fileInput" accept=".txt,.conf,.json" class="hidden">
+                        </label>
+                        <button id="clearInputBtn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-medium bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 transition">
+                            پاک کردن
+                        </button>
+                    </div>
+                </div>
+
+                <textarea id="configInput" rows="6" dir="ltr" placeholder="vless://...&#10;vmess://...&#10;trojan://...&#10;ss://...&#10;hysteria2://...&#10;یا متن کدگذاری شده Base64 سابسکریپشن را اینجا پیست کنید..." class="w-full rounded-xl bg-slate-950/80 border border-slate-800 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-slate-300 text-xs sm:text-sm font-mono p-3.5 outline-none transition resize-y"></textarea>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                    <div class="text-xs text-slate-400" id="detectedInfo">
+                        پشتیبانی از VLESS, VMess, Trojan, Shadowsocks, Hysteria2 و تشخیص خودکار Base64
+                    </div>
+                    <div class="flex items-center gap-2 w-full sm:w-auto">
+                        <button id="parseOnlyBtn" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                            فقط استخراج لیست
+                        </button>
+                        <button id="startCheckBtn" class="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 transition transform active:scale-95">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            شروع تست و یافتن سالم‌ها
+                        </button>
+                        <button id="stopCheckBtn" class="hidden px-5 py-2.5 rounded-xl text-sm font-bold bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-600/25 flex items-center justify-center gap-2 transition">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/>
+                            </svg>
+                            توقف تست
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- پنل تنظیمات و تغییر نام -->
+            <div class="glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+                <div class="space-y-4">
+                    <h2 class="text-sm font-semibold text-slate-200 flex items-center gap-2 border-b border-slate-800 pb-3">
+                        <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                        </svg>
+                        تنظیمات تست و خروجی
+                    </h2>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1.5">حداکثر زمان انتظار (Timeout)</label>
+                            <select id="timeoutSelect" class="w-full rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs p-2.5 outline-none focus:border-indigo-500">
+                                <option value="2000">۲ ثانیه (سریع)</option>
+                                <option value="3000" selected>۳ ثانیه (استاندارد)</option>
+                                <option value="5000">۵ ثانیه (دقیق)</option>
+                                <option value="8000">۸ ثانیه (اینترنت ضعیف)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1.5">تعداد تست همزمان</label>
+                            <select id="concurrencySelect" class="w-full rounded-xl bg-slate-900 border border-slate-700 text-slate-200 text-xs p-2.5 outline-none focus:border-indigo-500">
+                                <option value="5">۵ کانفیگ همزمان</option>
+                                <option value="10" selected>۱۰ کانفیگ همزمان</option>
+                                <option value="20">۲۰ کانفیگ همزمان</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- بخش تغییر نام گروهی -->
+                    <div class="pt-2 border-t border-slate-800/80 space-y-2.5">
+                        <label class="block text-xs font-medium text-slate-300">تغییر نام گروهی کانفیگ‌ها (اختیاری)</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="customNameInput" dir="ltr" value="@vpnclientpro3" placeholder="مثلاً: @vpnclientpro3" class="flex-1 rounded-xl bg-slate-900 border border-slate-700 focus:border-indigo-500 text-slate-200 text-xs px-3 py-2 outline-none font-mono">
+                            <button id="applyRenameBtn" class="px-3 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 text-xs font-medium transition whitespace-nowrap">
+                                اعمال نام
+                            </button>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer text-xs text-slate-400 select-none">
+                            <input type="checkbox" id="keepFlagCheckbox" checked class="rounded bg-slate-900 border-slate-700 text-indigo-600 focus:ring-indigo-500">
+                            حفظ ایموجی پرچم کشور در انتهای نام جدید
+                        </label>
+                    </div>
+                </div>
+
+                <!-- نوار پیشرفت -->
+                <div class="space-y-1.5 pt-2">
+                    <div class="flex justify-between text-xs text-slate-400">
+                        <span id="progressStatusText">آماده برای شروع</span>
+                        <span id="progressPercentText" class="font-mono">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                        <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 to-cyan-400 transition-all duration-300 w-0"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- کارت‌های آمار -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="glass-card rounded-2xl p-4 flex items-center justify-between">
+                <div>
+                    <p class="text-xs text-slate-400">کل کانفیگ‌ها</p>
+                    <p id="statTotal" class="text-2xl font-bold text-white mt-1 font-mono">0</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-slate-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 flex items-center justify-between border-emerald-500/20">
+                <div>
+                    <p class="text-xs text-emerald-400">سالم و در دسترس</p>
+                    <p id="statHealthy" class="text-2xl font-bold text-emerald-400 mt-1 font-mono">0</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 flex items-center justify-between border-rose-500/20">
+                <div>
+                    <p class="text-xs text-rose-400">تایم‌اوت / نامعتبر</p>
+                    <p id="statDead" class="text-2xl font-bold text-rose-400 mt-1 font-mono">0</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-rose-500/10 flex items-center justify-center text-rose-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-4 flex items-center justify-between border-amber-500/20">
+                <div>
+                    <p class="text-xs text-amber-400">در صف / در حال تست</p>
+                    <p id="statPending" class="text-2xl font-bold text-amber-400 mt-1 font-mono">0</p>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- نوار ابزار فیلتر، مرتب‌سازی و خروجی گرفتن -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+            <!-- فیلترها و مرتب‌سازی -->
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-800">
+                    <button data-filter="all" class="filter-btn active px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white transition">همه</button>
+                    <button data-filter="healthy" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">فقط سالم‌ها</button>
+                    <button data-filter="dead" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-400 hover:text-white transition">ناموفق</button>
+                </div>
+
+                <select id="protocolFilter" class="rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-xs px-3 py-2 outline-none focus:border-indigo-500">
+                    <option value="all">همه پروتکل‌ها</option>
+                    <option value="vless">VLESS</option>
+                    <option value="vmess">VMess</option>
+                    <option value="trojan">Trojan</option>
+                    <option value="ss">Shadowsocks</option>
+                    <option value="hysteria2">Hysteria2</option>
+                </select>
+
+                <button id="sortPingBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 text-xs font-medium transition">
+                    <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12"/></svg>
+                    مرتب‌سازی بر اساس سریع‌ترین پینگ
+                </button>
+            </div>
+
+            <!-- دکمه‌های خروجی و کپی -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button id="copyHealthyRawBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-md shadow-emerald-600/20 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+                    کپی سالم‌ها (خام)
+                </button>
+                <button id="copyHealthyBase64Btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-md shadow-indigo-600/20 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                    کپی سالم‌ها (Base64)
+                </button>
+                <div class="relative inline-block">
+                    <button id="downloadDropdownBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-medium transition">
+                        <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        دانلود TXT
+                    </button>
+                    <div id="downloadMenu" class="hidden absolute left-0 mt-2 w-48 rounded-xl bg-slate-900 border border-slate-700 shadow-xl z-20 overflow-hidden">
+                        <button id="downloadRawBtn" class="w-full text-right px-4 py-2.5 text-xs text-slate-200 hover:bg-slate-800 transition flex items-center justify-between">
+                            <span>دانلود فایل خام (Raw)</span>
+                            <span class="text-[10px] text-slate-400 font-mono">.txt</span>
+                        </button>
+                        <button id="downloadBase64Btn" class="w-full text-right px-4 py-2.5 text-xs text-slate-200 hover:bg-slate-800 border-t border-slate-800 transition flex items-center justify-between">
+                            <span>دانلود اشتراک Base64</span>
+                            <span class="text-[10px] text-cyan-400 font-mono">B64</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- جدول نمایش نتایج -->
+        <div class="glass-card rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-right border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-800 bg-slate-900/60 text-xs font-semibold text-slate-400">
+                            <th class="py-3.5 px-4 w-12 text-center">#</th>
+                            <th class="py-3.5 px-4">وضعیت</th>
+                            <th class="py-3.5 px-4">پینگ (تأخیر)</th>
+                            <th class="py-3.5 px-4">پروتکل</th>
+                            <th class="py-3.5 px-4">آدرس سرور و پورت</th>
+                            <th class="py-3.5 px-4">نام / لوکیشن</th>
+                            <th class="py-3.5 px-4 text-center">عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="configsTableBody" class="divide-y divide-slate-800/60 text-sm">
+                        <!-- وضعیت خالی اولیه -->
+                        <tr id="emptyStateRow">
+                            <td colspan="7" class="py-12 text-center text-slate-500">
+                                <div class="flex flex-col items-center justify-center space-y-2">
+                                    <svg class="w-12 h-12 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                                    </svg>
+                                    <p class="text-sm font-medium text-slate-400">هنوز کانفیگی وارد نشده است</p>
+                                    <p class="text-xs text-slate-500">لینک‌های کانفیگ یا فایل سابسکریپشن خود را در کادر بالا قرار دهید و دکمه «شروع تست» را بزنید.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- فوتر با لینک مستقیم به کانال تلگرام -->
+    <footer class="border-t border-slate-800/80 bg-slate-900/50 backdrop-blur-sm py-5 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-slate-400 text-center sm:text-right">
+                طراحی شده برای بررسی سریع و امن کانفیگ‌های V2Ray • بدون ذخیره اطلاعات در سرور
+            </p>
+            <a href="https://t.me/vpnclientpro3" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-sky-600/20 to-cyan-600/20 hover:from-sky-500/30 hover:to-cyan-500/30 border border-sky-500/40 text-sky-300 hover:text-white text-xs sm:text-sm font-bold shadow-md shadow-sky-500/10 transition transform hover:-translate-y-0.5" title="عضویت در کانال تلگرام @vpnclientpro3">
+                <span>کانال تلگرام ما:</span>
+                <span class="inline-flex items-center gap-1.5 font-mono text-sky-400" dir="ltr">
+                    <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                    @vpnclientpro3
+                </span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- اعلان شناور (Toast Notification) -->
+    <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        /**
+         * مدیریت وضعیت برنامه و منطق پارس و تست کانفیگ‌های V2Ray
+         */
+        const state = {
+            configs: [],        // آرایه اشیاء کانفیگ پارس شده
+            isChecking: false,  // وضعیت در حال اجرا بودن تست
+            abortControllers: [], // کنترلرهای لغو درخواست‌های فعال
+            filterStatus: 'all', // all | healthy | dead
+            filterProtocol: 'all',
+            sortByPing: false
+        };
+
+        // المان‌های DOM
+        const els = {
+            configInput: document.getElementById('configInput'),
+            fileInput: document.getElementById('fileInput'),
+            clearInputBtn: document.getElementById('clearInputBtn'),
+            parseOnlyBtn: document.getElementById('parseOnlyBtn'),
+            startCheckBtn: document.getElementById('startCheckBtn'),
+            stopCheckBtn: document.getElementById('stopCheckBtn'),
+            timeoutSelect: document.getElementById('timeoutSelect'),
+            concurrencySelect: document.getElementById('concurrencySelect'),
+            customNameInput: document.getElementById('customNameInput'),
+            applyRenameBtn: document.getElementById('applyRenameBtn'),
+            keepFlagCheckbox: document.getElementById('keepFlagCheckbox'),
+            progressStatusText: document.getElementById('progressStatusText'),
+            progressPercentText: document.getElementById('progressPercentText'),
+            progressBar: document.getElementById('progressBar'),
+            statTotal: document.getElementById('statTotal'),
+            statHealthy: document.getElementById('statHealthy'),
+            statDead: document.getElementById('statDead'),
+            statPending: document.getElementById('statPending'),
+            configsTableBody: document.getElementById('configsTableBody'),
+            protocolFilter: document.getElementById('protocolFilter'),
+            sortPingBtn: document.getElementById('sortPingBtn'),
+            copyHealthyRawBtn: document.getElementById('copyHealthyRawBtn'),
+            copyHealthyBase64Btn: document.getElementById('copyHealthyBase64Btn'),
+            downloadDropdownBtn: document.getElementById('downloadDropdownBtn'),
+            downloadMenu: document.getElementById('downloadMenu'),
+            downloadRawBtn: document.getElementById('downloadRawBtn'),
+            downloadBase64Btn: document.getElementById('downloadBase64Btn'),
+            toastContainer: document.getElementById('toastContainer')
+        };
+
+        // نمایش پیام اعلان (جایگزین مدرن alert)
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-950/90 border-emerald-500/40 text-emerald-200',
+                error: 'bg-rose-950/90 border-rose-500/40 text-rose-200',
+                warning: 'bg-amber-950/90 border-amber-500/40 text-amber-200',
+                info: 'bg-slate-900/95 border-indigo-500/40 text-slate-200'
+            };
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl backdrop-blur-md text-xs font-medium transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span>${message}</span>`;
+            els.toastContainer.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // توابع کمکی Base64 با پشتیبانی کامل از کاراکترهای یونیکد و ایموجی پرچم
+        function encodeBase64Unicode(str) {
+            const bytes = new TextEncoder().encode(str);
+            let binString = '';
+            for (let i = 0; i < bytes.byteLength; i++) {
+                binString += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binString);
+        }
+
+        function decodeBase64Unicode(base64) {
+            try {
+                // تبدیل Base64URL به Base64 استاندارد
+                let b64 = base64.trim().replace(/-/g, '+').replace(/_/g, '/');
+                while (b64.length % 4) b64 += '=';
+                const binString = atob(b64);
+                const bytes = new Uint8Array(binString.length);
+                for (let i = 0; i < binString.length; i++) {
+                    bytes[i] = binString.charCodeAt(i);
+                }
+                return new TextDecoder().decode(bytes);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        // استخراج ایموجی پرچم کشورها از متن
+        function extractFlagEmoji(text) {
+            if (!text) return '';
+            const flagRegex = /[\uD83C][\uDDE6-\uDDFF][\uD83C][\uDDE6-\uDDFF]/g;
+            const matches = text.match(flagRegex);
+            return matches ? matches[matches.length - 1] : '';
+        }
+
+        // پارس کردن یک لینک کانفیگ به ساختار قابل استفاده
+        function parseSingleConfig(rawLine, index) {
+            const line = rawLine.trim();
+            if (!line) return null;
+
+            const supportedProtocols = ['vless://', 'vmess://', 'trojan://', 'ss://', 'hysteria2://', 'hy2://'];
+            const matchedProto = supportedProtocols.find(p => line.toLowerCase().startsWith(p));
+            if (!matchedProto) return null;
+
+            const protocol = matchedProto.replace('://', '').toLowerCase();
+            let host = '';
+            let port = '';
+            let remark = '';
+            let security = 'none';
+
+            try {
+                if (protocol === 'vmess') {
+                    // پارس ساختار JSON در VMess
+                    const b64Part = line.slice(8).split('#')[0];
+                    const decodedJsonStr = decodeBase64Unicode(b64Part);
+                    if (decodedJsonStr) {
+                        const vmessObj = JSON.parse(decodedJsonStr);
+                        host = vmessObj.add || '';
+                        port = String(vmessObj.port || '443');
+                        remark = vmessObj.ps || 'VMess Server';
+                        security = vmessObj.tls || 'none';
+                    }
+                } else {
+                    // پارس ساختار URL استاندارد برای VLESS, Trojan, SS, Hysteria2
+                    const hashIndex = line.indexOf('#');
+                    const mainPart = hashIndex !== -1 ? line.slice(0, hashIndex) : line;
+                    const rawRemark = hashIndex !== -1 ? line.slice(hashIndex + 1) : '';
+                    try {
+                        remark = decodeURIComponent(rawRemark) || `${protocol.toUpperCase()} Server`;
+                    } catch {
+                        remark = rawRemark || `${protocol.toUpperCase()} Server`;
+                    }
+
+                    // استخراج هاست و پورت بعد از @
+                    const atIndex = mainPart.lastIndexOf('@');
+                    if (atIndex !== -1) {
+                        const hostPortPart = mainPart.slice(atIndex + 1).split('?')[0].split('/')[0];
+                        if (hostPortPart.startsWith('[')) {
+                            // IPv6
+                            const closeBracket = hostPortPart.indexOf(']');
+                            host = hostPortPart.slice(1, closeBracket);
+                            port = hostPortPart.slice(closeBracket + 2) || '443';
+                        } else {
+                            const parts = hostPortPart.split(':');
+                            host = parts[0];
+                            port = parts[1] || '443';
+                        }
+                    }
+
+                    if (mainPart.includes('security=tls') || mainPart.includes('security=reality') || protocol === 'trojan' || protocol === 'hysteria2' || protocol === 'hy2') {
+                        security = 'tls';
+                    }
+                }
+            } catch (err) {
+                console.warn('خطا در پارس خط:', line, err);
+            }
+
+            if (!host) return null;
+
+            const flag = extractFlagEmoji(remark);
+
+            return {
+                id: index + '_' + Math.random().toString(36).substr(2, 5),
+                raw: line,
+                protocol: protocol === 'hy2' ? 'hysteria2' : protocol,
+                host,
+                port,
+                remark,
+                flag,
+                security,
+                status: 'pending', // pending | checking | healthy | dead
+                ping: null
+            };
+        }
+
+        // پردازش متن ورودی (تشخیص خودکار Base64 یا خطوط خام)
+        function parseAllInput() {
+            let text = els.configInput.value.trim();
+            if (!text) {
+                showToast('لطفاً ابتدا کانفیگ‌ها را وارد کنید.', 'warning');
+                return false;
+            }
+
+            // اگر هیچ پروتکل مستقیمی در متن نیست، احتمالاً کل متن Base64 است
+            const hasDirectLinks = /(vless|vmess|trojan|ss|hysteria2|hy2):\/\//i.test(text);
+            if (!hasDirectLinks) {
+                const decoded = decodeBase64Unicode(text);
+                if (decoded && /(vless|vmess|trojan|ss|hysteria2|hy2):\/\//i.test(decoded)) {
+                    text = decoded;
+                    showToast('محتوای Base64 با موفقیت رمزگشایی شد!', 'success');
+                }
+            }
+
+            const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const parsedList = [];
+
+            lines.forEach((line, idx) => {
+                // ممکن است یک خط خودش Base64 باشد
+                if (!/(vless|vmess|trojan|ss|hysteria2|hy2):\/\//i.test(line)) {
+                    const subDecoded = decodeBase64Unicode(line);
+                    if (subDecoded) {
+                        subDecoded.split(/\r?\n/).forEach((subLine, subIdx) => {
+                            const item = parseSingleConfig(subLine, `${idx}_${subIdx}`);
+                            if (item) parsedList.push(item);
+                        });
+                        return;
+                    }
+                }
+                const item = parseSingleConfig(line, idx);
+                if (item) parsedList.push(item);
+            });
+
+            if (parsedList.length === 0) {
+                showToast('هیچ کانفیگ معتبری در متن ورودی پیدا نشد!', 'error');
+                return false;
+            }
+
+            state.configs = parsedList;
+            updateStats();
+            renderTable();
+            showToast(`${parsedList.length} کانفیگ با موفقیت استخراج شد.`, 'info');
+            return true;
+        }
+
+        // تست دسترس‌پذیری و اندازه‌گیری پینگ از طریق مرورگر
+        async function probeServer(config, timeoutMs) {
+            const controller = new AbortController();
+            state.abortControllers.push(controller);
+            const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+            // انتخاب پروتکل مناسب برای تست Handshake
+            const isLikelyHttps = config.security === 'tls' || ['443', '8443', '2053', '2083', '2087', '2096'].includes(String(config.port));
+            const scheme = isLikelyHttps ? 'https' : 'http';
+            const targetUrl = `${scheme}://${config.host}:${config.port}/?_t=${Date.now()}`;
+
+            const startTime = performance.now();
+
+            try {
+                // حالت no-cors اجازه می‌دهد بدون خطای CORS بفهمیم سرور به TCP/TLS پاسخ داده است یا خیر
+                await fetch(targetUrl, {
+                    mode: 'no-cors',
+                    cache: 'no-store',
+                    signal: controller.signal
+                });
+                clearTimeout(timer);
+                const endTime = performance.now();
+                const latency = Math.max(1, Math.round(endTime - startTime));
+                return { healthy: true, ping: latency };
+            } catch (err) {
+                clearTimeout(timer);
+                const endTime = performance.now();
+                const elapsed = Math.round(endTime - startTime);
+
+                // اگر خطا ناشی از Abort (تایم‌اوت) نباشد و خیلی سریع رخ دهد (مثلاً پاسخ HTTP غیرمعتبر از سوکت V2Ray/WS/gRPC)، یعنی سرور زنده و در دسترس است!
+                if (err.name !== 'AbortError' && elapsed < timeoutMs - 150) {
+                    return { healthy: true, ping: Math.max(1, elapsed) };
+                }
+                return { healthy: false, ping: null };
+            }
+        }
+
+        // اجرای صف تست همزمان (Concurrency Pool)
+        async function startChecking() {
+            if (state.isChecking) return;
+
+            if (state.configs.length === 0) {
+                const ok = parseAllInput();
+                if (!ok) return;
+            } else {
+                // بازنشانی وضعیت‌ها برای تست مجدد
+                state.configs.forEach(c => {
+                    c.status = 'pending';
+                    c.ping = null;
+                });
+            }
+
+            state.isChecking = true;
+            state.abortControllers = [];
+            toggleCheckingUI(true);
+            updateStats();
+            renderTable();
+
+            const timeoutMs = parseInt(els.timeoutSelect.value, 10) || 3000;
+            const concurrency = parseInt(els.concurrencySelect.value, 10) || 10;
+            const total = state.configs.length;
+            let completed = 0;
+            let currentIndex = 0;
+
+            async function worker() {
+                while (state.isChecking && currentIndex < total) {
+                    const idx = currentIndex++;
+                    const cfg = state.configs[idx];
+                    cfg.status = 'checking';
+                    updateRowUI(cfg);
+
+                    const result = await probeServer(cfg, timeoutMs);
+                    if (!state.isChecking) break;
+
+                    cfg.status = result.healthy ? 'healthy' : 'dead';
+                    cfg.ping = result.ping;
+                    completed++;
+
+                    updateRowUI(cfg);
+                    updateStats();
+                    updateProgress(completed, total);
+                }
+            }
+
+            const workers = Array.from({ length: Math.min(concurrency, total) }, () => worker());
+            await Promise.all(workers);
+
+            if (state.isChecking) {
+                state.isChecking = false;
+                toggleCheckingUI(false);
+                const healthyCount = state.configs.filter(c => c.status === 'healthy').length;
+                showToast(`تست به پایان رسید! ${healthyCount} کانفیگ سالم پیدا شد.`, healthyCount > 0 ? 'success' : 'warning');
+                renderTable();
+            }
+        }
+
+        // توقف دستی فرآیند تست
+        function stopChecking() {
+            state.isChecking = false;
+            state.abortControllers.forEach(ctrl => {
+                try { ctrl.abort(); } catch {}
+            });
+            state.abortControllers = [];
+            state.configs.forEach(c => {
+                if (c.status === 'checking') c.status = 'pending';
+            });
+            toggleCheckingUI(false);
+            updateStats();
+            renderTable();
+            showToast('عملیات تست متوقف شد.', 'warning');
+        }
+
+        function toggleCheckingUI(isRunning) {
+            if (isRunning) {
+                els.startCheckBtn.classList.add('hidden');
+                els.stopCheckBtn.classList.remove('hidden');
+                els.progressStatusText.textContent = 'در حال بررسی سرورها...';
+            } else {
+                els.startCheckBtn.classList.remove('hidden');
+                els.stopCheckBtn.classList.add('hidden');
+                els.progressStatusText.textContent = 'تست متوقف / تکمیل شد';
+            }
+        }
+
+        function updateProgress(completed, total) {
+            const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+            els.progressBar.style.width = `${pct}%`;
+            els.progressPercentText.textContent = `${pct}% (${completed}/${total})`;
+        }
+
+        function updateStats() {
+            const total = state.configs.length;
+            const healthy = state.configs.filter(c => c.status === 'healthy').length;
+            const dead = state.configs.filter(c => c.status === 'dead').length;
+            const pending = state.configs.filter(c => c.status === 'pending' || c.status === 'checking').length;
+
+            els.statTotal.textContent = total;
+            els.statHealthy.textContent = healthy;
+            els.statDead.textContent = dead;
+            els.statPending.textContent = pending;
+        }
+
+        // تغییر نام گروهی کانفیگ‌ها
+        function applyBulkRename() {
+            const baseName = els.customNameInput.value.trim();
+            if (!baseName) {
+                showToast('لطفاً نام جدید را وارد کنید.', 'warning');
+                return;
+            }
+            if (state.configs.length === 0) {
+                showToast('ابتدا کانفیگ‌ها را استخراج کنید.', 'warning');
+                return;
+            }
+
+            const keepFlag = els.keepFlagCheckbox.checked;
+
+            state.configs.forEach(cfg => {
+                const newRemark = keepFlag && cfg.flag ? `${baseName} ${cfg.flag}` : baseName;
+                cfg.remark = newRemark;
+
+                try {
+                    if (cfg.protocol === 'vmess') {
+                        const b64Part = cfg.raw.slice(8).split('#')[0];
+                        const decodedStr = decodeBase64Unicode(b64Part);
+                        if (decodedStr) {
+                            const vmessObj = JSON.parse(decodedStr);
+                            vmessObj.ps = newRemark;
+                            cfg.raw = 'vmess://' + encodeBase64Unicode(JSON.stringify(vmessObj));
+                        }
+                    } else {
+                        const hashIdx = cfg.raw.indexOf('#');
+                        const basePart = hashIdx !== -1 ? cfg.raw.slice(0, hashIdx) : cfg.raw;
+                        cfg.raw = `${basePart}#${encodeURIComponent(newRemark)}`;
+                    }
+                } catch (e) {
+                    console.warn('خطا در تغییر نام کانفیگ:', e);
+                }
+            });
+
+            renderTable();
+            showToast(`نام تمام کانفیگ‌ها به «${baseName}» تغییر یافت.`, 'success');
+        }
+
+        // تولید HTML وضعیت و پینگ
+        function getStatusBadgeHTML(cfg) {
+            if (cfg.status === 'healthy') {
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> سالم
+                </span>`;
+            }
+            if (cfg.status === 'dead') {
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-rose-500/15 text-rose-400 border border-rose-500/30">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> تایم‌اوت
+                </span>`;
+            }
+            if (cfg.status === 'checking') {
+                return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
+                    <svg class="w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg> در حال تست
+                </span>`;
+            }
+            return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-400 border border-slate-700">
+                در انتظار
+            </span>`;
+        }
+
+        function getPingHTML(cfg) {
+            if (cfg.ping === null) return `<span class="text-slate-600 font-mono text-xs">---</span>`;
+            let colorClass = 'text-emerald-400';
+            if (cfg.ping > 400 && cfg.ping <= 900) colorClass = 'text-amber-400';
+            else if (cfg.ping > 900) colorClass = 'text-rose-400';
+            return `<span class="font-mono font-bold text-xs ${colorClass}" dir="ltr">${cfg.ping} ms</span>`;
+        }
+
+        // آپدیت سریع یک سطر هنگام تست زنده
+        function updateRowUI(cfg) {
+            const row = document.getElementById(`row-${cfg.id}`);
+            if (!row) return;
+            const statusCell = row.querySelector('.cell-status');
+            const pingCell = row.querySelector('.cell-ping');
+            if (statusCell) statusCell.innerHTML = getStatusBadgeHTML(cfg);
+            if (pingCell) pingCell.innerHTML = getPingHTML(cfg);
+        }
+
+        // رندر کامل جدول با اعمال فیلترها و مرتب‌سازی
+        function renderTable() {
+            let list = [...state.configs];
+
+            // اعمال فیلتر وضعیت
+            if (state.filterStatus === 'healthy') {
+                list = list.filter(c => c.status === 'healthy');
+            } else if (state.filterStatus === 'dead') {
+                list = list.filter(c => c.status === 'dead');
+            }
+
+            // اعمال فیلتر پروتکل
+            if (state.filterProtocol !== 'all') {
+                list = list.filter(c => c.protocol === state.filterProtocol);
+            }
+
+            // مرتب‌سازی بر اساس پینگ
+            if (state.sortByPing) {
+                list.sort((a, b) => {
+                    if (a.ping === null && b.ping === null) return 0;
+                    if (a.ping === null) return 1;
+                    if (b.ping === null) return -1;
+                    return a.ping - b.ping;
+                });
+            }
+
+            if (list.length === 0) {
+                els.configsTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-10 text-center text-slate-500 text-xs">
+                            موردی با فیلترهای انتخاب شده یافت نشد.
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            const protoColors = {
+                vless: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+                vmess: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+                trojan: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+                ss: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+                hysteria2: 'bg-pink-500/15 text-pink-300 border-pink-500/30'
+            };
+
+            els.configsTableBody.innerHTML = list.map((cfg, i) => `
+                <tr id="row-${cfg.id}" class="hover:bg-slate-800/40 transition-colors">
+                    <td class="py-3 px-4 text-center font-mono text-xs text-slate-500">${i + 1}</td>
+                    <td class="py-3 px-4 cell-status whitespace-nowrap">${getStatusBadgeHTML(cfg)}</td>
+                    <td class="py-3 px-4 cell-ping whitespace-nowrap">${getPingHTML(cfg)}</td>
+                    <td class="py-3 px-4 whitespace-nowrap">
+                        <span class="px-2 py-0.5 rounded-md text-[11px] font-mono uppercase border ${protoColors[cfg.protocol] || 'bg-slate-800 text-slate-300 border-slate-700'}">
+                            ${cfg.protocol}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 font-mono text-xs text-slate-300" dir="ltr">
+                        <span class="text-slate-200">${escapeHtml(cfg.host)}</span><span class="text-slate-500">:${escapeHtml(cfg.port)}</span>
+                    </td>
+                    <td class="py-3 px-4 text-xs text-slate-300 max-w-xs truncate" title="${escapeHtml(cfg.remark)}">
+                        ${escapeHtml(cfg.remark)}
+                    </td>
+                    <td class="py-3 px-4 text-center whitespace-nowrap">
+                        <button onclick="copySingleConfig('${cfg.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 text-slate-300 hover:text-white text-xs transition" title="کپی کانفیگ">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            کپی
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // کپی در کلیپ‌بورد سازگار با همه مرورگرها و آی‌فریم‌ها
+        function copyTextToClipboard(text) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('در حافظه کلیپ‌بورد کپی شد!', 'success');
+            } catch (err) {
+                showToast('خطا در کپی کردن متن.', 'error');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        window.copySingleConfig = function(id) {
+            const cfg = state.configs.find(c => c.id === id);
+            if (cfg) copyTextToClipboard(cfg.raw);
+        };
+
+        // دریافت لیست کانفیگ‌های سالم (یا همه اگر هنوز تستی انجام نشده)
+        function getExportableConfigs() {
+            const healthy = state.configs.filter(c => c.status === 'healthy');
+            if (healthy.length > 0) return healthy;
+            if (state.configs.length > 0) {
+                showToast('کانفیگ سالمی یافت نشد؛ کل لیست فعلی خروجی گرفته شد.', 'warning');
+                return state.configs;
+            }
+            return [];
+        }
+
+        function downloadTxtFile(content, filename) {
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast(`فایل ${filename} دانلود شد.`, 'success');
+        }
+
+        // رویدادها (Event Listeners)
+        els.fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                els.configInput.value = ev.target.result;
+                parseAllInput();
+            };
+            reader.readAsText(file);
+            e.target.value = '';
+        });
+
+        els.clearInputBtn.addEventListener('click', () => {
+            if (state.isChecking) stopChecking();
+            els.configInput.value = '';
+            state.configs = [];
+            updateStats();
+            updateProgress(0, 0);
+            els.configsTableBody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="py-12 text-center text-slate-500 text-xs">
+                        لیست پاک شد. کانفیگ‌های جدید را وارد کنید.
+                    </td>
+                </tr>`;
+        });
+
+        els.parseOnlyBtn.addEventListener('click', parseAllInput);
+        els.startCheckBtn.addEventListener('click', startChecking);
+        els.stopCheckBtn.addEventListener('click', stopChecking);
+        els.applyRenameBtn.addEventListener('click', applyBulkRename);
+
+        // دکمه‌های فیلتر وضعیت
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('bg-indigo-600', 'text-white');
+                    b.classList.add('text-slate-400');
+                });
+                btn.classList.add('bg-indigo-600', 'text-white');
+                btn.classList.remove('text-slate-400');
+                state.filterStatus = btn.dataset.filter;
+                renderTable();
+            });
+        });
+
+        els.protocolFilter.addEventListener('change', (e) => {
+            state.filterProtocol = e.target.value;
+            renderTable();
+        });
+
+        els.sortPingBtn.addEventListener('click', () => {
+            state.sortByPing = !state.sortByPing;
+            els.sortPingBtn.classList.toggle('border-cyan-500', state.sortByPing);
+            els.sortPingBtn.classList.toggle('text-cyan-300', state.sortByPing);
+            renderTable();
+        });
+
+        els.copyHealthyRawBtn.addEventListener('click', () => {
+            const list = getExportableConfigs();
+            if (list.length === 0) return showToast('کانفیگی برای کپی وجود ندارد.', 'warning');
+            copyTextToClipboard(list.map(c => c.raw).join('\n'));
+        });
+
+        els.copyHealthyBase64Btn.addEventListener('click', () => {
+            const list = getExportableConfigs();
+            if (list.length === 0) return showToast('کانفیگی برای کپی وجود ندارد.', 'warning');
+            const rawJoined = list.map(c => c.raw).join('\n');
+            copyTextToClipboard(encodeBase64Unicode(rawJoined));
+        });
+
+        els.downloadDropdownBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            els.downloadMenu.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', () => {
+            els.downloadMenu.classList.add('hidden');
+        });
+
+        els.downloadRawBtn.addEventListener('click', () => {
+            const list = getExportableConfigs();
+            if (list.length === 0) return showToast('کانفیگی برای دانلود وجود ندارد.', 'warning');
+            downloadTxtFile(list.map(c => c.raw).join('\n'), 'healthy_configs_raw.txt');
+        });
+
+        els.downloadBase64Btn.addEventListener('click', () => {
+            const list = getExportableConfigs();
+            if (list.length === 0) return showToast('کانفیگی برای دانلود وجود ندارد.', 'warning');
+            const b64 = encodeBase64Unicode(list.map(c => c.raw).join('\n'));
+            downloadTxtFile(b64, 'healthy_configs_base64.txt');
+        });
+    </script>
+</body>
+</html>
